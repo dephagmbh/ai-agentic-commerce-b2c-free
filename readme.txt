@@ -1,8 +1,8 @@
 === Business AI Desk - AI Agentic Commerce B2C ===
 Contributors: businessaidesk
 Tags: woocommerce, llms.txt, agents.md, ai, schema, robots.txt, b2c
-Requires at least: 6.4
-Tested up to: 6.7
+Requires at least: 6.5
+Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: woocommerce
 Stable tag: 1.0.0
