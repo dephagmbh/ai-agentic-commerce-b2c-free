@@ -462,6 +462,40 @@ class AAC_AI_Advisor {
 	/* ----------------------------------------------------------------- 调用 */
 
 	/**
+	 * 通过 WordPress AI Client（WP 7.0+ 引入）调用站点级 AI 配置。
+	 *
+	 * 若站点已在「设置 → AI」中配置了 Provider，则无需用户自带 Key，
+	 * 直接走官方推荐的 wp_ai_client_prompt() 通道。
+	 *
+	 * @param string              $system 系统提示。
+	 * @param string              $user   用户内容。
+	 * @param array<string,mixed> $args   可选：max_tokens、temperature。
+	 * @return string|WP_Error|false 成功返回文本；WP 7.0- 返回 false；失败返回 WP_Error。
+	 */
+	private static function call_wp_ai_client( $system, $user, $args = array() ) {
+		if ( ! function_exists( 'wp_ai_client_prompt' ) ) {
+			return false;
+		}
+
+		$builder = wp_ai_client_prompt( $user );
+		if ( ! empty( $system ) ) {
+			$builder->using_system_instruction( $system );
+		}
+		if ( isset( $args['max_tokens'] ) ) {
+			$builder->with_max_tokens( max( 64, (int) $args['max_tokens'] ) );
+		}
+		if ( isset( $args['temperature'] ) ) {
+			$builder->with_temperature( (float) $args['temperature'] );
+		}
+
+		$result = $builder->generate_text();
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+		return trim( (string) $result );
+	}
+
+	/**
 	 * 调用所选厂商的 API。
 	 *
 	 * 公开供其它 BYOK 功能复用（如前台 B2C 商品导购）：共用同一套
@@ -473,6 +507,15 @@ class AAC_AI_Advisor {
 	 * @return string|WP_Error 模型返回的纯文本。
 	 */
 	public static function call_provider( $system, $user, $args = array() ) {
+		// ① 优先尝试 WordPress AI Client（WP 7.0+，站点级 AI 配置）。
+		//    若站点已配置 AI Provider，则无需用户自带 Key，直接走官方推荐通道。
+		//    失败或返回空时，回退到下方 BYOK 直连。
+		$wp_ai = self::call_wp_ai_client( $system, $user, $args );
+		if ( is_string( $wp_ai ) && '' !== $wp_ai ) {
+			return $wp_ai;
+		}
+
+		// ② BYOK 直连（用户自带 Key，直连所选厂商）。
 		$providers   = self::providers();
 		$provider    = self::provider();
 		$config      = $providers[ $provider ];
