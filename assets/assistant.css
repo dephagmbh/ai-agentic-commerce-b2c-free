@@ -1,0 +1,210 @@
+/* AI Agentic Commerce – B2C Produktberater (Frontend) */
+.aac-assistant {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 99999;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.aac-assistant-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 999px;
+	background: #1f2a44;
+	color: #fff;
+	cursor: pointer;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+	font-size: 15px;
+}
+
+.aac-assistant-toggle-icon {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.aac-assistant.aac-open .aac-assistant-toggle {
+	display: none;
+}
+
+.aac-assistant-panel {
+	width: 360px;
+	max-width: calc(100vw - 32px);
+	height: 520px;
+	max-height: calc(100vh - 40px);
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border: 1px solid #dcdfe5;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.aac-assistant-panel[hidden] {
+	display: none;
+}
+
+.aac-assistant-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 14px;
+	background: #1f2a44;
+	color: #fff;
+	font-weight: 600;
+}
+
+.aac-assistant-close {
+	background: transparent;
+	border: 0;
+	color: #fff;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.aac-assistant-log {
+	flex: 1;
+	overflow-y: auto;
+	padding: 14px;
+	background: #f6f7f9;
+}
+
+.aac-msg {
+	margin-bottom: 10px;
+	max-width: 90%;
+}
+
+.aac-msg-user {
+	margin-left: auto;
+	background: #1f2a44;
+	color: #fff;
+	border-radius: 12px 12px 2px 12px;
+	padding: 8px 12px;
+	width: fit-content;
+}
+
+.aac-msg-bot {
+	background: #fff;
+	border: 1px solid #e2e5ea;
+	border-radius: 12px 12px 12px 2px;
+	padding: 10px 12px;
+}
+
+.aac-msg-text {
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+.aac-msg.aac-loading {
+	color: #6b7280;
+	font-style: italic;
+}
+
+.aac-assistant-products {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.aac-assistant-product {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 6px;
+	border: 1px solid #e2e5ea;
+	border-radius: 8px;
+	text-decoration: none;
+	color: inherit;
+	background: #fff;
+}
+
+.aac-assistant-product:hover {
+	border-color: #1f2a44;
+}
+
+.aac-assistant-product img {
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 6px;
+	flex: 0 0 48px;
+}
+
+.aac-assistant-product-body {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.aac-assistant-product-title {
+	font-weight: 600;
+	font-size: 14px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.aac-assistant-product-brand {
+	color: #6b7280;
+	font-size: 12px;
+}
+
+.aac-assistant-product-price {
+	font-size: 13px;
+	margin-top: 2px;
+}
+
+.aac-assistant-form {
+	display: flex;
+	gap: 8px;
+	padding: 10px;
+	border-top: 1px solid #e2e5ea;
+	background: #fff;
+}
+
+.aac-assistant-input {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 10px;
+	border: 1px solid #cbd2dc;
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+.aac-assistant-send {
+	border: 0;
+	border-radius: 8px;
+	background: #1f2a44;
+	color: #fff;
+	padding: 8px 14px;
+	cursor: pointer;
+	font-size: 14px;
+}
+
+.aac-assistant-send:disabled,
+.aac-assistant-input:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+	.aac-assistant {
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+	}
+	.aac-assistant-toggle {
+		width: 100%;
+		justify-content: center;
+	}
+	.aac-assistant-panel {
+		width: 100%;
+	}
+}
