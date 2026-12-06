@@ -1,6 +1,6 @@
 === Business AI Desk - AI Agentic Commerce B2C ===
 Contributors: businessaidesk
-Tags: woocommerce, llms.txt, agents.md, ai, schema, robots.txt, b2c
+Tags: woocommerce, ai, llms.txt, agents.md, b2c
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
@@ -9,7 +9,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Make a retail WooCommerce shop discoverable to AI assistants with price-free llms.txt, llms-full.txt, agents.md, openapi.json and an A2A agent card, plus an optional bring-your-own-key product consultant.
+Make your retail WooCommerce shop discoverable to AI assistants with price-free llms.txt, agents.md, openapi.json and an A2A agent card.
 
 == Description ==
 

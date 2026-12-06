@@ -34,7 +34,7 @@ function aac_ai_discovery_output() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
 	}
-	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : 'GET';
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 	if ( 'GET' !== $method && 'HEAD' !== $method ) {
 		return;
 	}
@@ -63,7 +63,7 @@ add_action( 'template_redirect', 'aac_ai_discovery_output', 1 );
  * @return string
  */
 function aac_ai_discovery_request_path() {
-	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '';
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 	if ( '' === $uri ) {
 		return '';
 	}

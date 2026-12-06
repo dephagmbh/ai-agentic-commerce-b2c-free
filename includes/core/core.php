@@ -80,8 +80,8 @@ function aac_is_pro() {
  */
 function aac_audience_label() {
 	return aac_is_b2c()
-		? __( 'Kunden (B2C)', 'ai-agentic-commerce' )
-		: __( 'Wiederverkäufer (B2B)', 'ai-agentic-commerce' );
+		? __( 'Kunden (B2C)', 'ai-agentic-commerce-b2c' )
+		: __( 'Wiederverkäufer (B2B)', 'ai-agentic-commerce-b2c' );
 }
 
 /**

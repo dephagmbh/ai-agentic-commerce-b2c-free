@@ -221,7 +221,7 @@ class AAC_AI_Advisor {
 	 */
 	public static function handle_save() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Nicht erlaubt.', 'ai-agentic-commerce' ) );
+			wp_die( esc_html__( 'Nicht erlaubt.', 'ai-agentic-commerce-b2c' ) );
 		}
 		check_admin_referer( 'aac_save_ai_advisor' );
 
@@ -238,7 +238,7 @@ class AAC_AI_Advisor {
 		);
 
 		// Key：留空 = 保留原值；填「remove」= 清空；否则覆盖。
-		$submitted = isset( $_POST['ai_advisor_api_key'] ) ? trim( (string) wp_unslash( $_POST['ai_advisor_api_key'] ) ) : '';
+		$submitted = isset( $_POST['ai_advisor_api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['ai_advisor_api_key'] ) ) : '';
 		if ( '__remove__' === $submitted ) {
 			$patch['ai_advisor_api_key'] = '';
 		} elseif ( '' !== $submitted ) {
@@ -251,7 +251,7 @@ class AAC_AI_Advisor {
 			add_query_arg(
 				array(
 					'page'    => aac_admin_page_slug(),
-					'aac_msg' => rawurlencode( __( 'KI-Diagnose gespeichert.', 'ai-agentic-commerce' ) ),
+					'aac_msg' => rawurlencode( __( 'KI-Diagnose gespeichert.', 'ai-agentic-commerce-b2c' ) ),
 				),
 				admin_url( 'admin.php' )
 			)
@@ -268,14 +268,14 @@ class AAC_AI_Advisor {
 	 */
 	public static function handle_run() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Nicht erlaubt.', 'ai-agentic-commerce' ) );
+			wp_die( esc_html__( 'Nicht erlaubt.', 'ai-agentic-commerce-b2c' ) );
 		}
 		check_admin_referer( 'aac_run_ai_advisor' );
 
 		$back = admin_url( 'admin.php?page=' . aac_admin_page_slug() . '#aac-ai-advisor' );
 
 		if ( ! self::has_key() ) {
-			wp_safe_redirect( add_query_arg( 'aac_err', rawurlencode( __( 'Bitte zuerst einen API-Schlüssel speichern.', 'ai-agentic-commerce' ) ), $back ) );
+			wp_safe_redirect( add_query_arg( 'aac_err', rawurlencode( __( 'Bitte zuerst einen API-Schlüssel speichern.', 'ai-agentic-commerce-b2c' ) ), $back ) );
 			exit;
 		}
 
@@ -287,7 +287,7 @@ class AAC_AI_Advisor {
 
 		update_option( self::OPT_LAST, $result, false );
 
-		wp_safe_redirect( add_query_arg( 'aac_msg', rawurlencode( __( 'KI-Diagnose abgeschlossen.', 'ai-agentic-commerce' ) ), $back ) );
+		wp_safe_redirect( add_query_arg( 'aac_msg', rawurlencode( __( 'KI-Diagnose abgeschlossen.', 'ai-agentic-commerce-b2c' ) ), $back ) );
 		exit;
 	}
 
@@ -303,7 +303,7 @@ class AAC_AI_Advisor {
 		check_ajax_referer( 'aac_save_ai_advisor', '_wpnonce' );
 
 		$provider = isset( $_POST['ai_advisor_provider'] ) ? sanitize_key( wp_unslash( $_POST['ai_advisor_provider'] ) ) : '';
-		$key      = isset( $_POST['ai_advisor_api_key'] ) ? trim( (string) wp_unslash( $_POST['ai_advisor_api_key'] ) ) : '';
+		$key      = isset( $_POST['ai_advisor_api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['ai_advisor_api_key'] ) ) : '';
 		if ( '' === $key ) {
 			$key = (string) aac_get_option( 'ai_advisor_api_key', '' );
 		}
@@ -332,7 +332,7 @@ class AAC_AI_Advisor {
 
 		$provider = isset( $_POST['ai_advisor_provider'] ) ? sanitize_key( wp_unslash( $_POST['ai_advisor_provider'] ) ) : '';
 		$model    = isset( $_POST['ai_advisor_model'] ) ? sanitize_text_field( wp_unslash( $_POST['ai_advisor_model'] ) ) : '';
-		$key      = isset( $_POST['ai_advisor_api_key'] ) ? trim( (string) wp_unslash( $_POST['ai_advisor_api_key'] ) ) : '';
+		$key      = isset( $_POST['ai_advisor_api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['ai_advisor_api_key'] ) ) : '';
 		if ( '' === $key ) {
 			$key = (string) aac_get_option( 'ai_advisor_api_key', '' );
 		}
@@ -488,13 +488,13 @@ class AAC_AI_Advisor {
 		} elseif ( 'custom' === $provider ) {
 			$base = untrailingslashit( (string) aac_get_option( 'ai_advisor_base_url', '' ) );
 			if ( '' === $base ) {
-				return new WP_Error( 'aac_ai_no_base', __( 'Für den eigenen Endpunkt fehlt die Basis-URL.', 'ai-agentic-commerce' ) );
+				return new WP_Error( 'aac_ai_no_base', __( 'Für den eigenen Endpunkt fehlt die Basis-URL.', 'ai-agentic-commerce-b2c' ) );
 			}
 			$endpoint = $base . '/chat/completions';
 		}
 
 		if ( '' === $model ) {
-			return new WP_Error( 'aac_ai_no_model', __( 'Bitte ein Modell angeben.', 'ai-agentic-commerce' ) );
+			return new WP_Error( 'aac_ai_no_model', __( 'Bitte ein Modell angeben.', 'ai-agentic-commerce-b2c' ) );
 		}
 
 		$args = array(
@@ -574,12 +574,12 @@ class AAC_AI_Advisor {
 				$msg = sprintf( 'HTTP %d', $code );
 			}
 			/* translators: %s: error message from the AI provider */
-			return new WP_Error( 'aac_ai_api', sprintf( __( 'Der Anbieter meldete einen Fehler: %s', 'ai-agentic-commerce' ), $msg ) );
+			return new WP_Error( 'aac_ai_api', sprintf( __( 'Der Anbieter meldete einen Fehler: %s', 'ai-agentic-commerce-b2c' ), $msg ) );
 		}
 
 		$text = self::extract_text( $style, $data );
 		if ( '' === $text ) {
-			return new WP_Error( 'aac_ai_empty', __( 'Der Anbieter lieferte keine auswertbare Antwort.', 'ai-agentic-commerce' ) );
+			return new WP_Error( 'aac_ai_empty', __( 'Der Anbieter lieferte keine auswertbare Antwort.', 'ai-agentic-commerce-b2c' ) );
 		}
 		return $text;
 	}
@@ -840,16 +840,16 @@ class AAC_AI_Advisor {
 		$last      = get_option( self::OPT_LAST );
 		?>
 		<div class="aac-card" id="aac-ai-advisor">
-			<h2><?php esc_html_e( 'KI-Diagnose (eigener API-Schlüssel)', 'ai-agentic-commerce' ); ?></h2>
+			<h2><?php esc_html_e( 'KI-Diagnose (eigener API-Schlüssel)', 'ai-agentic-commerce-b2c' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Lassen Sie Ihre eigene KI die Shop-Daten prüfen und konkrete Verbesserungen für die Conversion vorschlagen. Der Schlüssel und die Daten bleiben auf Ihrem Server bzw. gehen direkt an den von Ihnen gewählten Anbieter – nicht an Business AI Desk. Es werden nur aggregierte Kennzahlen gesendet, keine Kunden- oder Bestelldaten.', 'ai-agentic-commerce' ); ?>
+				<?php esc_html_e( 'Lassen Sie Ihre eigene KI die Shop-Daten prüfen und konkrete Verbesserungen für die Conversion vorschlagen. Der Schlüssel und die Daten bleiben auf Ihrem Server bzw. gehen direkt an den von Ihnen gewählten Anbieter – nicht an Business AI Desk. Es werden nur aggregierte Kennzahlen gesendet, keine Kunden- oder Bestelldaten.', 'ai-agentic-commerce-b2c' ); ?>
 			</p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="aac-ai-advisor-form">
 				<?php wp_nonce_field( 'aac_save_ai_advisor' ); ?>
 				<input type="hidden" name="action" value="aac_save_ai_advisor" />
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="aac-ai-provider"><?php esc_html_e( 'Anbieter', 'ai-agentic-commerce' ); ?></label></th>
+						<th scope="row"><label for="aac-ai-provider"><?php esc_html_e( 'Anbieter', 'ai-agentic-commerce-b2c' ); ?></label></th>
 						<td>
 							<select id="aac-ai-provider" name="ai_advisor_provider">
 								<?php foreach ( $providers as $key => $conf ) : ?>
@@ -859,45 +859,45 @@ class AAC_AI_Advisor {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="aac-ai-key"><?php esc_html_e( 'API-Schlüssel', 'ai-agentic-commerce' ); ?></label></th>
+						<th scope="row"><label for="aac-ai-key"><?php esc_html_e( 'API-Schlüssel', 'ai-agentic-commerce-b2c' ); ?></label></th>
 						<td>
 							<input id="aac-ai-key" name="ai_advisor_api_key" type="password" class="regular-text" autocomplete="off"
 								placeholder="<?php echo esc_attr( '' !== $masked ? $masked : 'sk-…' ); ?>" value="" />
-							<button type="button" id="aac-ai-fetch" class="button button-secondary"><?php esc_html_e( 'Modelle abrufen', 'ai-agentic-commerce' ); ?></button>
+							<button type="button" id="aac-ai-fetch" class="button button-secondary"><?php esc_html_e( 'Modelle abrufen', 'ai-agentic-commerce-b2c' ); ?></button>
 							<p class="description">
-								<?php esc_html_e( 'Leer lassen = gespeicherten Schlüssel beibehalten.', 'ai-agentic-commerce' ); ?>
-								<label style="margin-left:8px"><input type="checkbox" name="ai_advisor_api_key" value="__remove__" /> <?php esc_html_e( 'Schlüssel entfernen', 'ai-agentic-commerce' ); ?></label>
+								<?php esc_html_e( 'Leer lassen = gespeicherten Schlüssel beibehalten.', 'ai-agentic-commerce-b2c' ); ?>
+								<label style="margin-left:8px"><input type="checkbox" name="ai_advisor_api_key" value="__remove__" /> <?php esc_html_e( 'Schlüssel entfernen', 'ai-agentic-commerce-b2c' ); ?></label>
 							</p>
 							<div id="aac-ai-fetch-result" class="aac-ai-test-result" style="margin-top:4px"></div>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="aac-ai-model"><?php esc_html_e( 'Modell', 'ai-agentic-commerce' ); ?></label></th>
+						<th scope="row"><label for="aac-ai-model"><?php esc_html_e( 'Modell', 'ai-agentic-commerce-b2c' ); ?></label></th>
 						<td>
 							<span id="aac-ai-model-wrap"><?php self::render_model_field( $provider, $model ); ?></span>
-							<button type="button" id="aac-ai-test" class="button button-secondary"><?php esc_html_e( 'Verbindung testen', 'ai-agentic-commerce' ); ?></button>
-							<p class="description"><?php esc_html_e( 'Wählen Sie zuerst den Anbieter, geben Sie den API-Schlüssel ein und klicken Sie auf „Modelle abrufen“.', 'ai-agentic-commerce' ); ?></p>
+							<button type="button" id="aac-ai-test" class="button button-secondary"><?php esc_html_e( 'Verbindung testen', 'ai-agentic-commerce-b2c' ); ?></button>
+							<p class="description"><?php esc_html_e( 'Wählen Sie zuerst den Anbieter, geben Sie den API-Schlüssel ein und klicken Sie auf „Modelle abrufen“.', 'ai-agentic-commerce-b2c' ); ?></p>
 							<div id="aac-ai-test-result" class="aac-ai-test-result" style="margin-top:4px"></div>
 						</td>
 					</tr>
 					<tr id="aac-ai-base-row"<?php echo 'custom' !== $provider ? ' style="display:none"' : ''; ?>>
-						<th scope="row"><label for="aac-ai-base"><?php esc_html_e( 'Basis-URL (eigener Endpunkt)', 'ai-agentic-commerce' ); ?></label></th>
+						<th scope="row"><label for="aac-ai-base"><?php esc_html_e( 'Basis-URL (eigener Endpunkt)', 'ai-agentic-commerce-b2c' ); ?></label></th>
 						<td>
 							<input id="aac-ai-base" name="ai_advisor_base_url" type="url" class="regular-text"
 								placeholder="https://api.example.com/v1" value="<?php echo esc_attr( $base_url ); ?>" />
-							<p class="description"><?php esc_html_e( 'Nur erforderlich bei „Eigener Endpunkt“.', 'ai-agentic-commerce' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Nur erforderlich bei „Eigener Endpunkt“.', 'ai-agentic-commerce-b2c' ); ?></p>
 						</td>
 					</tr>
 				</table>
-				<?php submit_button( __( 'Einstellungen speichern', 'ai-agentic-commerce' ), 'secondary', 'submit', false ); ?>
+				<?php submit_button( __( 'Einstellungen speichern', 'ai-agentic-commerce-b2c' ), 'secondary', 'submit', false ); ?>
 			</form>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:12px">
 				<?php wp_nonce_field( 'aac_run_ai_advisor' ); ?>
 				<input type="hidden" name="action" value="aac_run_ai_advisor" />
-				<button class="button button-primary" <?php disabled( ! self::has_key() ); ?>><?php esc_html_e( 'Jetzt diagnostizieren', 'ai-agentic-commerce' ); ?></button>
+				<button class="button button-primary" <?php disabled( ! self::has_key() ); ?>><?php esc_html_e( 'Jetzt diagnostizieren', 'ai-agentic-commerce-b2c' ); ?></button>
 				<?php if ( ! self::has_key() ) : ?>
-					<span class="description" style="margin-left:8px"><?php esc_html_e( 'Bitte zuerst einen API-Schlüssel speichern.', 'ai-agentic-commerce' ); ?></span>
+					<span class="description" style="margin-left:8px"><?php esc_html_e( 'Bitte zuerst einen API-Schlüssel speichern.', 'ai-agentic-commerce-b2c' ); ?></span>
 				<?php endif; ?>
 			</form>
 
@@ -907,7 +907,7 @@ class AAC_AI_Advisor {
 					<?php
 					printf(
 						/* translators: 1: provider label, 2: model, 3: date/time */
-						esc_html__( 'Letzte Diagnose: %1$s / %2$s am %3$s', 'ai-agentic-commerce' ),
+						esc_html__( 'Letzte Diagnose: %1$s / %2$s am %3$s', 'ai-agentic-commerce-b2c' ),
 						esc_html( isset( $providers[ $last['provider'] ] ) ? $providers[ $last['provider'] ]['label'] : (string) $last['provider'] ),
 						esc_html( (string) $last['model'] ),
 						esc_html( ! empty( $last['time'] ) ? wp_date( 'd.m.Y H:i', (int) $last['time'] ) : '' )
@@ -1067,8 +1067,9 @@ class AAC_AI_Advisor {
 			echo '<select id="aac-ai-model" name="ai_advisor_model" class="regular-text">';
 			echo '<option value="">' . esc_html( $default_label ) . '</option>';
 			foreach ( $models as $key => $label ) {
-				$selected = selected( $model, $key, false );
-				echo '<option value="' . esc_attr( $key ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
+				echo '<option value="' . esc_attr( $key ) . '"';
+				selected( $model, $key );
+				echo '>' . esc_html( $label ) . '</option>';
 			}
 			if ( '' !== $model && ! array_key_exists( $model, $models ) ) {
 				echo '<option value="' . esc_attr( $model ) . '" selected>' . esc_html( $model . ' (eigener Wert)' ) . '</option>';

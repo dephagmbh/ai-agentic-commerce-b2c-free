@@ -75,7 +75,7 @@ class AAC_Shopping_Assistant {
 	 */
 	public static function title() {
 		$title = trim( (string) aac_get_option( 'assistant_title', '' ) );
-		return '' !== $title ? $title : __( 'Produktberater', 'ai-agentic-commerce' );
+		return '' !== $title ? $title : __( 'Produktberater', 'ai-agentic-commerce-b2c' );
 	}
 
 	/**
@@ -88,7 +88,7 @@ class AAC_Shopping_Assistant {
 		if ( '' !== $greeting ) {
 			return $greeting;
 		}
-		return __( 'Hallo! Beschreiben Sie kurz, was Sie suchen – ich empfehle passende Artikel aus unserem Sortiment.', 'ai-agentic-commerce' );
+		return __( 'Hallo! Beschreiben Sie kurz, was Sie suchen – ich empfehle passende Artikel aus unserem Sortiment.', 'ai-agentic-commerce-b2c' );
 	}
 
 	/**
@@ -400,12 +400,12 @@ class AAC_Shopping_Assistant {
 				'title'    => self::title(),
 				'greeting' => self::greeting(),
 				'labels'   => array(
-					'open'      => __( 'Produktberater öffnen', 'ai-agentic-commerce' ),
-					'close'     => __( 'Schließen', 'ai-agentic-commerce' ),
-					'placeholder' => __( 'Ihre Frage …', 'ai-agentic-commerce' ),
-					'send'      => __( 'Senden', 'ai-agentic-commerce' ),
-					'loading'   => __( 'Einen Moment …', 'ai-agentic-commerce' ),
-					'error'     => __( 'Es ist ein Fehler aufgetreten. Bitte später erneut versuchen.', 'ai-agentic-commerce' ),
+					'open'      => __( 'Produktberater öffnen', 'ai-agentic-commerce-b2c' ),
+					'close'     => __( 'Schließen', 'ai-agentic-commerce-b2c' ),
+					'placeholder' => __( 'Ihre Frage …', 'ai-agentic-commerce-b2c' ),
+					'send'      => __( 'Senden', 'ai-agentic-commerce-b2c' ),
+					'loading'   => __( 'Einen Moment …', 'ai-agentic-commerce-b2c' ),
+					'error'     => __( 'Es ist ein Fehler aufgetreten. Bitte später erneut versuchen.', 'ai-agentic-commerce-b2c' ),
 				),
 			)
 		);
@@ -429,13 +429,13 @@ class AAC_Shopping_Assistant {
 			<div class="aac-assistant-panel" hidden>
 				<div class="aac-assistant-head">
 					<span><?php echo esc_html( self::title() ); ?></span>
-					<button type="button" class="aac-assistant-close" aria-label="<?php esc_attr_e( 'Schließen', 'ai-agentic-commerce' ); ?>">&times;</button>
+					<button type="button" class="aac-assistant-close" aria-label="<?php esc_attr_e( 'Schließen', 'ai-agentic-commerce-b2c' ); ?>">&times;</button>
 				</div>
 				<div class="aac-assistant-log"></div>
 				<form class="aac-assistant-form">
 					<input type="text" class="aac-assistant-input" autocomplete="off" maxlength="<?php echo (int) self::MAX_MESSAGE; ?>"
-						placeholder="<?php esc_attr_e( 'Ihre Frage …', 'ai-agentic-commerce' ); ?>" />
-					<button type="submit" class="aac-assistant-send"><?php esc_html_e( 'Senden', 'ai-agentic-commerce' ); ?></button>
+						placeholder="<?php esc_attr_e( 'Ihre Frage …', 'ai-agentic-commerce-b2c' ); ?>" />
+					<button type="submit" class="aac-assistant-send"><?php esc_html_e( 'Senden', 'ai-agentic-commerce-b2c' ); ?></button>
 				</form>
 			</div>
 		</div>
@@ -451,27 +451,27 @@ class AAC_Shopping_Assistant {
 	 */
 	public static function handle_ajax() {
 		if ( ! self::enabled() ) {
-			wp_send_json_error( array( 'message' => __( 'Der Produktberater ist nicht aktiviert.', 'ai-agentic-commerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Der Produktberater ist nicht aktiviert.', 'ai-agentic-commerce-b2c' ) ), 400 );
 		}
 
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, self::NONCE_ACTION ) ) {
-			wp_send_json_error( array( 'message' => __( 'Sicherheitsprüfung fehlgeschlagen.', 'ai-agentic-commerce' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Sicherheitsprüfung fehlgeschlagen.', 'ai-agentic-commerce-b2c' ) ), 403 );
 		}
 
 		// 限速：按 IP，15 分钟最多 30 次对话。
 		if ( ! aac_rate_check( 'assistant', 30, 900 ) ) {
-			wp_send_json_error( array( 'message' => __( 'Zu viele Anfragen. Bitte später erneut versuchen.', 'ai-agentic-commerce' ) ), 429 );
+			wp_send_json_error( array( 'message' => __( 'Zu viele Anfragen. Bitte später erneut versuchen.', 'ai-agentic-commerce-b2c' ) ), 429 );
 		}
 
 		if ( ! function_exists( 'wc_get_product' ) ) {
-			wp_send_json_error( array( 'message' => __( 'WooCommerce ist nicht verfügbar.', 'ai-agentic-commerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'WooCommerce ist nicht verfügbar.', 'ai-agentic-commerce-b2c' ) ), 400 );
 		}
 
 		$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 		$message = trim( mb_substr( (string) $message, 0, self::MAX_MESSAGE ) );
 		if ( '' === $message ) {
-			wp_send_json_error( array( 'message' => __( 'Bitte geben Sie eine Frage ein.', 'ai-agentic-commerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Bitte geben Sie eine Frage ein.', 'ai-agentic-commerce-b2c' ) ), 400 );
 		}
 
 		$catalog = self::catalog_for( $message );
@@ -487,7 +487,7 @@ class AAC_Shopping_Assistant {
 
 		if ( null === $reply ) {
 			if ( ! class_exists( 'AAC_AI_Advisor' ) || ! AAC_AI_Advisor::has_key() ) {
-				wp_send_json_error( array( 'message' => __( 'Es ist noch kein API-Schlüssel hinterlegt.', 'ai-agentic-commerce' ) ), 400 );
+				wp_send_json_error( array( 'message' => __( 'Es ist noch kein API-Schlüssel hinterlegt.', 'ai-agentic-commerce-b2c' ) ), 400 );
 			}
 			$reply = AAC_AI_Advisor::call_provider(
 				self::system_prompt(),

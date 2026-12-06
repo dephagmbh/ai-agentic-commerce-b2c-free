@@ -4,7 +4,7 @@
  * Plugin URI:        https://business-ai-desk.de/ai-agentic-commerce
  * Description:       Make your retail WooCommerce shop discoverable to AI assistants and shopping agents: dynamic llms.txt / llms-full.txt / agents.md / openapi.json / agent-card.json (all price-free), Organization market signals, AI crawler allow-rules and an optional bring-your-own-key product consultant.
  * Version:           1.0.0
- * Requires at least: 6.4
+ * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  woocommerce
  * Author:            Business AI Desk
@@ -12,7 +12,6 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ai-agentic-commerce-b2c
- * Domain Path:       /languages
  * WC requires at least: 7.0
  * WC tested up to:   11.3
  *
@@ -91,10 +90,6 @@ function aacbf_boot() {
 	define( 'AAC_BASENAME', plugin_basename( AACBF_FILE ) );
 	define( 'AAC_MODE', 'b2c' );
 	define( 'AAC_CORE_DIR', AACBF_DIR . 'includes/core/' );
-
-	load_plugin_textdomain( 'ai-agentic-commerce-b2c', false, dirname( AAC_BASENAME ) . '/languages' );
-	// 共享内核字符串使用 'ai-agentic-commerce' 文本域；缺失 .mo 时回退德语源串。
-	load_plugin_textdomain( 'ai-agentic-commerce', false, dirname( AAC_BASENAME ) . '/languages' );
 
 	require_once AACBF_DIR . 'includes/functions-b2c.php';
 	require_once AAC_CORE_DIR . 'core.php';
